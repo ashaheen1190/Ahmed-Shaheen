@@ -3,6 +3,7 @@ package com.example.tvremote
 import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
+import android.text.InputFilter
 import android.text.InputType
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -41,7 +42,8 @@ class MainActivity : Activity() {
             setText(prefs.getString("ip", ""))
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter { src, _, _, _, _, _ -> src.filter { it.isDigit() || it == '.' } })
             maxLines = 1
         }
         val connectBtn = Button(this).apply {
@@ -66,7 +68,7 @@ class MainActivity : Activity() {
         }
         root.addView(status)
 
-        root.addView(row(key("⏻ Power", "KEY_POWER"), key("Source", "KEY_SOURCE"), key("Mute", "KEY_MUTE")))
+        root.addView(row(key("Power", "KEY_POWER"), key("Source", "KEY_SOURCE"), key("Mute", "KEY_MUTE")))
         root.addView(row(key("Vol +", "KEY_VOLUP"), key("Home", "KEY_HOME"), key("CH +", "KEY_CHUP")))
         root.addView(row(key("Vol −", "KEY_VOLDOWN"), key("Menu", "KEY_MENU"), key("CH −", "KEY_CHDOWN")))
         root.addView(row(Space(this), key("▲", "KEY_UP"), Space(this)))
